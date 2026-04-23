@@ -1,0 +1,67 @@
+# Pipeline Configuration
+# All parameters for data generation pipeline
+
+# LLM API Configuration (for local Qwen deployment)
+llm:
+  api_url: "http://localhost:8000/v1/chat/completions"
+  auth_token: ""  # Optional authentication token
+  host_header: ""  # Optional Host header
+  model_name: "qwen2.5-72b"
+  content_type: "application/json"
+
+# Generation Parameters
+generation:
+  seed_count_per_intent: 50  # Number of seed samples per intent
+  augmentation_ratio: 1.5    # Multiplier for augmentation (1.5 = 50% more)
+  noise_ratio: 0.05          # Label noise injection ratio (5%)
+
+# Distribution Weights for Different Data Types
+# These control the proportion of each conversation type in final output
+distribution:
+  single_turn_weight: 0.25      # Single-turn baseline samples
+  same_domain_weight: 0.20      # Same domain continuous conversations
+  cross_domain_weight: 0.20     # Cross-domain interleaved conversations
+  pattern_shift_weight: 0.15    # Pattern shift (consecutive same then sudden change)
+  bilingual_weight: 0.10        # Chinese-English switching conversations
+  negative_weight: 0.10         # Negative/refuse samples
+
+# Concurrency Settings
+concurrency:
+  max_workers: 48  # Maximum concurrent API calls
+
+# Output Settings
+output:
+  directory: "outputs"
+  formats:
+    - jsonl  # train_seed.jsonl, train_final.jsonl
+    - txt    # asr.txt for audio synthesis
+    - json   # stats_report.json
+
+# Intent-specific Weights (optional, override equal distribution)
+# intent_weights:
+#   CarControl: 0.20
+#   Navigation: 0.15
+#   Music: 0.15
+#   CarQA: 0.15
+#   ChatQA: 0.15
+#   Other: 0.10
+#   Refuse: 0.10
+
+# Augmentation Settings
+augmentation:
+  colloquial:
+    enabled: true
+    intensity: 0.7      # How aggressive the colloquial modifications are (0.0-1.0)
+    ratio: 1.0          # What fraction of samples to augment
+  
+  semantic_perturb:
+    enabled: true
+    intensity: 0.5      # How aggressive the semantic changes are (0.0-1.0)
+    ratio: 0.5          # What fraction of samples to perturb
+
+# Validation Rules
+validation:
+  require_label_tags: true      # All labels must be wrapped in <label></label>
+  require_qa_id: true           # Each sample must have a qaId
+  allow_empty_query_refuse: true # Only Refuse label can have empty queries
+  carqa_require_car_type: false  # CarQA should extract carType when possible
