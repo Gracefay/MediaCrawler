@@ -1,0 +1,126 @@
+# Intent Definitions Configuration
+# This file defines all 7 intent categories with their slots and templates
+
+intents:
+  - name: CarControl
+    description: 面向语音助手的，车机端硬件模块控制需求
+    slots:
+      module: [空调, 座椅通风, 座椅加热, 车窗, 天窗, 车门锁, 后视镜, 雨刮, 氛围灯, 音响]
+      position: [前排, 后排, 驾驶位, 副驾, 左后, 右后, 全部, 整车]
+      action: [打开, 关闭, 调大, 调小, 调到, 开启, 停止]
+      level: [一档, 二档, 三档, 最大, 最小, 中等, 最高, 最低]
+    templates:
+      - "{position}{module}{action}"
+      - "{position}{module}{action}{level}"
+      - "把{position}{module}{action}{level}"
+      - "帮我{action}{position}{module}"
+      - "{module}{action}到{level}"
+    examples:
+      - "打开空调"
+      - "座椅通风调到二档"
+      - "关闭所有车窗"
+      - "把后排空调调低一点"
+
+  - name: Navigation
+    description: 面向语音助手的，导航需求
+    slots:
+      destination: [家, 公司, 机场, 火车站, 酒店, 餐厅, 加油站, 充电站, 停车场, 医院]
+      action: [导航到, 去, 带我去, 搜索, 查找, 规划路线到]
+      option: [避开拥堵, 高速优先, 最短路径, 最少收费, 推荐路线]
+    templates:
+      - "{action}{destination}"
+      - "{action}{destination}，{option}"
+      - "帮我{action}{destination}"
+      - "怎么走{destination}"
+      - "去{destination}{option}"
+    examples:
+      - "导航到北京首都机场"
+      - "去公司，避开拥堵"
+      - "搜索附近的加油站"
+      - "帮我规划回家的路线"
+
+  - name: Music
+    description: 面向语音助手的，音乐播放需求
+    slots:
+      artist: [周杰伦, 陈奕迅, 林俊杰, 邓紫棋, 王菲, 李宗盛, 张学友, 刘德华]
+      song_type: [流行, 摇滚, 古典, 轻音乐, 爵士, 民谣, 电子, 说唱]
+      action: [播放, 放, 听, 搜索, 收藏, 暂停, 跳过, 上一首, 下一首]
+      modifier: [随机, 循环, 单曲循环, 列表循环]
+    templates:
+      - "{action}{artist}的歌"
+      - "{action}{song_type}音乐"
+      - "{action}音乐"
+      - "{modifier}播放"
+      - "{action}这首歌"
+    examples:
+      - "播放周杰伦的歌"
+      - "来点轻音乐"
+      - "随机播放"
+      - "收藏这首歌"
+      - "下一首"
+
+  - name: Refuse
+    description: 非人和语音助手的交互或语义严重缺失
+    slots: {}
+    templates:
+      - "..."
+      - "嗯"
+      - "测试"
+      - "asdf"
+      - ""
+    examples:
+      - "..."
+      - "呃呃呃"
+      - "测试测试"
+      - ""
+
+  - name: CarQA
+    description: 面向语音助手的，与车/比亚迪品牌相关的问答、咨询
+    slots:
+      car_model: [汉, 唐, 宋, 元, 秦, 海豹, 海豚, 护卫舰，驱逐舰，e2, e3]
+      topic: [续航, 油耗, 保养, 保修, 价格, 配置, 性能, 安全, 自动驾驶, 充电]
+      question_word: [多少, 怎么样, 有没有, 多久, 哪里, 为什么, 是否]
+    templates:
+      - "{car_model}{topic}{question_word}"
+      - "这车{topic}{question_word}"
+      - "比亚迪{car_model}{topic}怎么样"
+      - "{topic}{question_word}"
+      - "这款车有{topic}吗"
+    examples:
+      - "汉的续航是多少"
+      - "这车保养周期多久"
+      - "比亚迪唐有自动驾驶吗"
+      - "保修几年"
+
+  - name: ChatQA
+    description: 面向语音助手的，与车无关的，模型自身知识可答的安全风险、情感陪伴、娱乐互动、知识问答、内容生成需求
+    slots:
+      topic: [天气, 时间, 日期, 笑话, 故事, 新闻, 星座, 运势, 健康, 美食]
+      action: [告诉, 讲讲, 说说, 查询, 推荐, 分享]
+    templates:
+      - "{action}我{topic}"
+      - "今天{topic}怎么样"
+      - "你{action}{topic}"
+      - "给我{action}个{topic}"
+      - "{topic}相关"
+    examples:
+      - "讲个笑话"
+      - "今天天气怎么样"
+      - "你叫什么名字"
+      - "推荐一部电影"
+
+  - name: Other
+    description: 需联网或者调用其他工具进行操控或者查询的需求
+    slots:
+      service: [股票, 汇率, 快递, 机票, 酒店, 餐厅预订, 打车, 外卖, 日历, 提醒]
+      action: [查, 查询, 预订, 订购, 设置, 添加, 删除]
+    templates:
+      - "{action}{service}"
+      - "帮我{action}{service}"
+      - "{service}{action}"
+      - "能不能{action}{service}"
+    examples:
+      - "查一下股票"
+      - "预订明天的机票"
+      - "设置一个提醒"
+      - "查看快递状态"
